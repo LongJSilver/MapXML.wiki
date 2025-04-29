@@ -1,5 +1,21 @@
 MapXML is a lightweight .NET library designed for bidirectional mapping and transformation between XML structures and strongly-typed C# objects. It provides a framework for defining XML structure, resolving types, and performing automated parsing and object instantiation.
 
+## Getting Started
+
+To use MapXML in your project you can either install through NuGet
+
+```sh
+dotnet add package MapXML
+```
+
+or clone and compile along with your project :
+
+```bash
+git clone https://github.com/LongJSilver/MapXML.git
+```
+
+## Minimal example
+
 MapXML is not meant to handle all kinds of XML structure, it focuses instead on XML structures that closely resemble the CLR object models they need to be mapped to. The most efficient use of the library involves annotations through member attributes and very little (or zero) mapping code written.
 
 ```xml
@@ -37,18 +53,4 @@ public class Movie
     [XMLAttribute("Prequel", DeserializationPolicy.Lookup)]
     public Movie Prequel { get; set; }
 }
-```
-
-## Getting Started
-
-To use MapXML in your project you can either install through NuGet
-
-```sh
-dotnet add package MapXML
-```
-
-or clone and compile along with your project :
-
-```bash
-git clone https://github.com/LongJSilver/MapXML.git
 ```
