@@ -1,4 +1,9 @@
-MapXML is a lightweight .NET library designed for bidirectional mapping and transformation between XML structures and strongly-typed C# objects. It provides a framework for defining XML structure, resolving types, and performing automated parsing and object instantiation.
+***
+ _[As of April 2025 this Wiki is currently being written, expect a few exposed cables here and there]_
+***
+
+
+**MapXML** is a lightweight .NET library designed for bidirectional mapping and transformation between XML structures and strongly-typed C# objects. It provides a framework for defining XML structure, resolving types, and performing automated parsing and object instantiation.
 
 ## Getting Started
 
