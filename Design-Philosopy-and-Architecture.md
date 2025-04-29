@@ -5,7 +5,9 @@ Bridging between a software's internal object model and other data formats (XML,
 
 While the library offers a measure of flexibility and it is possible to handle a few corner cases by writing code (see Handler), trying to fit together two radically different structures quickly devolves into a complex, unmaintainable and undebuggable mess, far more complicated than just using a DOM parser.
 
-The most efficient use of the library remains providing annotations through member attributes.
+## The minimal example (again)
+
+The most efficient use of the library remains providing annotations through member attributes. Let's look at the minimal example again:
 
 ```xml
 <Movies Owner="Alice" >
@@ -44,16 +46,8 @@ public class Movie
 }
 ```
 
-## 📦 Getting Started
-
-To use MapXML in your project you can either install through NuGet
-
-```sh
-dotnet add package MapXML
-```
-
-or clone and compile along with your project :
-
-```bash
-git clone https://github.com/LongJSilver/MapXML.git
-```
+A few points to notice:
+- The "ReleaseYear" property of the "Movie" class is integer typed, but no conversion code is specified anywhere; this is because MapXML already handles conversion between String and the standard Primitives by default.
+- Not all class members are annotated, only the ones that have a different name than the related XML attributes. MapXML allowes the implicit mapping of all the class members, although this feature is not active by default and should be used with some caution.
+- The only bit of mapping code in this example is the XMLFunction that handles the lookup for the "Prequel" attribute. We told the system that the XML attribute is mapped to a "Movie" typed property of the same name, and that the final value should be looked up, but there is no direct mention of the lookup function, and in fact this function is defined in a different class altogether. This is a design choice, because all "Movie" nodes are located within a "MovieCollection" node, the Deserializer should be able to traverse its internal stack and find the lookup function definition without additional boilerplate.
+  
