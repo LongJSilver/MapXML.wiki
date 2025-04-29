@@ -58,4 +58,27 @@ public class Movie
     [XMLAttribute("Prequel", DeserializationPolicy.Lookup)]
     public Movie Prequel { get; set; }
 }
+
+```
+```csharp
+        static void Main(string[] args)
+        {
+            //Define options
+            IDeserializationOptions opt =
+            XMLDeserializer.OptionsBuilder()
+                .AllowImplicitFields(true) //<-- Allow implicit fields
+                .Build();
+
+            MovieCollection movies = new MovieCollection(); //This will be the owner of the root node
+
+            // Create an instance of the XMLDeserializer
+            XMLDeserializer deserializer = new XMLDeserializer(MovieCollectionSample.XML, Handler: null, RootNodeOwner: movies, Options: opt);
+            deserializer.Run();
+
+
+
+            // Inspect the results
+            Console.WriteLine(movies.OwnerName);
+            Console.WriteLine(movies.Movies.Count);
+        }
 ```
