@@ -39,7 +39,7 @@ public class Movie
 }
 ```
 
-## 📦 Getting Started
+## Getting Started
 
 To use MapXML in your project you can either install through NuGet
 
